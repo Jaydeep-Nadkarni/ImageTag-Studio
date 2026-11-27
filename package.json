@@ -1,0 +1,17 @@
+{
+  "name": "imagetag-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ImageTag Studio - professional image annotation editor",
+  "scripts": {
+    "dev": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build": "npm --prefix client run build",
+    "test": "npm --prefix client run test",
+    "install:all": "npm --prefix client install && npm --prefix server install && npm --prefix desktop install",
+    "desktop:dev": "npm --prefix desktop run dev",
+    "desktop:start": "npm --prefix desktop start",
+    "desktop:dist": "npm --prefix desktop run dist",
+    "desktop:smoke": "npm --prefix desktop run smoke-test"
+  }
+}

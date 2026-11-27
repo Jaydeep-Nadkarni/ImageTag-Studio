@@ -1,0 +1,86 @@
+{
+  "name": "imagetag-studio-desktop",
+  "productName": "ImageTag Studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ImageTag Studio desktop app - annotate photographs with tags, magnifiers, shapes and measurements.",
+  "author": "ImageTag Studio",
+  "license": "UNLICENSED",
+  "main": "src/main.js",
+  "scripts": {
+    "build:web": "npm --prefix ../client run build",
+    "icon": "node scripts/make-icon.js",
+    "dev": "node scripts/dev.js",
+    "start": "npm run build:web && electron .",
+    "smoke-test": "electron . --smoke-test",
+    "pack": "npm run build:web && electron-builder --dir",
+    "dist": "npm run build:web && electron-builder"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.imagetag.studio",
+    "productName": "ImageTag Studio",
+    "copyright": "ImageTag Studio",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../client/dist",
+        "to": "web"
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/sharp/**",
+      "node_modules/@img/**"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "itag",
+        "name": "ImageTag Studio Project",
+        "description": "ImageTag Studio project",
+        "role": "Editor",
+        "mimeType": "application/x-imagetag"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ImageTag Studio"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.graphics-design",
+      "icon": "build/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Graphics",
+      "icon": "build/icon.png"
+    }
+  }
+}

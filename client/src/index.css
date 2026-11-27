@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-zinc-50 font-sans text-zinc-900 antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  ::selection {
+    background: rgba(37, 99, 235, 0.18);
+  }
+}
+
+@layer components {
+  .panel-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #d4d4d8 transparent;
+  }
+  .canvas-backdrop-dots {
+    background-color: #ececee;
+    background-image: radial-gradient(#d4d4d8 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  .canvas-backdrop-plain {
+    background-color: #e7e7ea;
+  }
+  .canvas-backdrop-checker {
+    background-color: #f4f4f5;
+    background-image: linear-gradient(45deg, #e4e4e7 25%, transparent 25%),
+      linear-gradient(-45deg, #e4e4e7 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e4e4e7 75%),
+      linear-gradient(-45deg, transparent 75%, #e4e4e7 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  }
+}
